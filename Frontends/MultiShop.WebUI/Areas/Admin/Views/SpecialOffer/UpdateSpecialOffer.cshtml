@@ -4,3 +4,36 @@
     ViewData["Title"] = "UpdateSpecialOfferDto";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update SpecialOffer</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="SpecialOffer" asp-action="UpdateSpecialOffer" asp-route-id="@Model.SpecialOfferId">
+                        <label>SpecialOffer Id</label>
+                        <input type="hidden" name="SpecialOfferId" value="@Model.SpecialOfferId" />
+                        <input type="text" readonly class="form-control" value="@Model.SpecialOfferId" />
+                        <br />
+                        <label>SpecialOffer Title</label>
+                        <input type="text" class="form-control" name="Title" value="@Model.Title" />
+                        <br />
+                        <br />
+                        <label>SpecialOffer Sub Title</label>
+                        <input type="text" class="form-control" name="SubTitle" value="@Model.SubTitle" />
+                        <br />
+                        <br />
+                        <label>SpecialOffer ImageUrl</label>
+                        <input type="text" class="form-control" name="ImageUrl" value="@Model.ImageUrl" />
+                        <br />
+                        <button type="submit" class="btn btn-success">Update SpecialOffer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

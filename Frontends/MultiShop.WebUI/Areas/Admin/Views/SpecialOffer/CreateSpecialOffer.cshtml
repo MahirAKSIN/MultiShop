@@ -4,3 +4,31 @@
     ViewData["Title"] = "CreateSpecialOfferDto";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Add SpecialOffer</h4>
+                <p>For basic styling&mdash;light padding and only horizontal dividers&mdash</p>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post">
+                        <label>SpecialOffer Title</label>
+                        <input type="text" class="form-control" name="Title" asp-for="Title" />
+                        <br />
+                        <label>SpecialOffer Sub Title</label>
+                        <input type="text" class="form-control" name="SubTitle" asp-for="SubTitle" />
+                        <br />
+                        <label>SpecialOffer ImageUrl</label>
+                        <input type="text" class="form-control" name="ImageUrl" asp-for="ImageUrl" />
+                        <br />
+                        <button class="btn btn-primary">Add SpecialOffer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

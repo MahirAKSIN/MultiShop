@@ -7,7 +7,7 @@ using System.Text;
 namespace MultiShop.WebUI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Route("Admin/ SpecialOffer")]
+    [Route("Admin/SpecialOffer")]
     [AllowAnonymous]
     public class SpecialOfferController : Controller
     {
