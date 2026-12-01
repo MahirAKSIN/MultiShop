@@ -12,7 +12,7 @@ namespace MultiShop.WebUI.ViewComponents.DefaultViewComponents
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IViewComponentResult> Invoke()
+        public async Task<IViewComponentResult> InvokeAsync()
         {
 
 

@@ -1,0 +1,36 @@
+﻿@using MultiShop.DtoLayer.CatalogDtos.FeatureDtos
+@model UpdateFeatureDto
+
+@{
+    ViewData["Title"] = "UpdateFeature";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update Feature</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="Feature" asp-action="UpdateFeature" asp-route-id="@Model.FeatureId">
+                        <label>Feature Id</label>
+                        <input type="hidden" name="FeatureId" value="@Model.FeatureId" />
+                        <input type="text" readonly class="form-control" value="@Model.FeatureId" />
+                        <br />
+                        <label>Feature Title</label>
+                        <input type="text" class="form-control" name="Title" value="@Model.Title" />
+                        <br />
+                        <label>Feature Icon</label>
+                        <input type="text" class="form-control" name="Icon" value="@Model.Icon" />
+                        <br />
+                        <button type="submit" class="btn btn-primary">Update Feature</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

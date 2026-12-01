@@ -28,7 +28,7 @@ namespace MultiShop.Catalog.Services.FeatureSliderServices
         public async Task DeleteFeatureSliderAsync(string id)
         {
             await _featureSliderCollection.DeleteOneAsync(x => x.FeatureSliderId == id);
-            ;
+            
         }
 
 

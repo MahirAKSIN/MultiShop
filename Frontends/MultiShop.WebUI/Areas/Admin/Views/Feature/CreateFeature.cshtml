@@ -1,0 +1,32 @@
+﻿@model MultiShop.DtoLayer.CatalogDtos.FeatureDtos.CreateFeatureDto
+
+@{
+    ViewData["Title"] = "CreateFeature";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Add Feature</h4>
+                <p>For basic styling&mdash;light padding and only horizontal dividers&mdash</p>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post">
+                        <label>Feature Title</label>
+                        <input type="text" class="form-control" name="Title" />
+                        <br />
+                        <label>Feature Icon</label>
+                        <input type="text" class="form-control" name="Icon" />
+                        <br />
+                        <button class="btn btn-primary">Add Feature</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
