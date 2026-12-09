@@ -1,0 +1,39 @@
+﻿@model MultiShop.DtoLayer.CatalogDtos.OfferDiscountDtos.CreateOfferDiscountDto
+
+@{
+    ViewData["Title"] = "CreateOfferDiscountDto";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Indirin Teklif Ekleme Girişi</h4>
+                <p>For basic styling&mdash;light padding and only horizontal dividers&mdash</p>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post">
+                        <label>Indirin Teklif Başlığı</label>
+                        <input type="text" class="form-control" name="Title" />
+                        <br />
+                        <label>Indirin Teklif Alt Başlığı</label>
+                        <input type="text" class="form-control" name="SubTitle" />
+                        <br />
+                        <label>Indirin Teklif Gorsel linki</label>
+                        <input type="text" class="form-control" name="ImageUrl" placeholder="ornek: /online-shop-website-template/img/offer-1.jpg" />
+                        <br />
+                        <label>Indirin Teklif Button Başlığı</label>
+                        <input type="text" class="form-control" name="ButtonTitle" />
+                        <br />
+                        <br />
+                        <button type="submit" class="btn btn-primary">Indirin Teklif Girişi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+﻿@model MultiShop.DtoLayer.CatalogDtos.OfferDiscountDtos.UpdateOfferDiscountDto
+
+@{
+    ViewData["Title"] = "UpdateOfferDiscountDto";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Indirim Teklif Guncelleme</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="OfferDiscount" asp-action="UpdateOfferDiscount" asp-route-id="@Model.OfferDiscountId">
+                        <label>OfferDiscount Id</label>
+                        <input type="hidden" name="OfferDiscountId" value="@Model.OfferDiscountId" />
+                        <input type="text" readonly class="form-control" value="@Model.OfferDiscountId" />
+                        <br />
+                        <label>Indirim Teklif Basligi</label>
+                        <input type="text" class="form-control" name="Title" value="@Model.Title" />
+                        <br />
+                        <label>Indirim Teklif Alt Basligi</label>
+                        <input type="text" class="form-control" name="SubTitle" value="@Model.SubTitle" />
+                        <br />
+                        <label>Indirim Teklif Gorsel linki</label>
+                        <input type="text" class="form-control" name="ImageUrl" value="@Model.ImageUrl" placeholder="ornek: /online-shop-website-template/img/offer-1.jpg" />
+                        <br />
+                        <label>Indirim Teklif Button Basligi</label>
+                        <input type="text" class="form-control" name="ButtonTitle" value="@Model.ButtonTitle" placeholder="ornek: Shop Now" />
+                        <br />
+                        <button type="submit" class="btn btn-primary">Indirim Teklif Guncelle</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

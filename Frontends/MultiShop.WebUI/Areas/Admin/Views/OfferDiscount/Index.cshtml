@@ -1,0 +1,41 @@
+﻿@model List<MultiShop.DtoLayer.CatalogDtos.OfferDiscountDtos.ResultOfferDiscountDto>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+}
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                <h4>Indirin Teklif Ekleme</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>Indirin Teklif Başlığı</th>
+                                <th>Indirin Teklif Alt Başlığı</th>
+                                <th>Delete</th>
+                                <th>Update</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model )
+                            {
+                                <tr>
+                                    <th>@item.Title</th>
+                                    <td>@item.SubTitle</td>
+                                    <td><a href="/Admin/OfferDiscount/DeleteOfferDiscount/@item.OfferDiscountId" class="btn btn-danger">Delete</a></td>
+                                    <td><a href="/Admin/OfferDiscount/UpdateOfferDiscount/@item.OfferDiscountId" class="btn btn-success">Update</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <a href="/Admin/OfferDiscount/CreateOfferDiscount" class="btn btn-success">Indirin Teklif Girişi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
