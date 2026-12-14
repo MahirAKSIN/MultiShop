@@ -1,31 +1,27 @@
-﻿<div class="container-fluid py-5">
+﻿@model List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>
+
+<div class="container-fluid py-5">
     <div class="row px-xl-5">
         <div class="col">
             <div class="owl-carousel vendor-carousel">
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-1.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-2.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-3.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-4.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-5.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-6.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-7.jpg" alt="">
-                </div>
-                <div class="bg-light p-4">
-                    <img src="~/online-shop-website-template/img/vendor-8.jpg" alt="">
-                </div>
+                @foreach (var item in Model ?? new List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>())
+                {
+                    var imageUrl = (item.ImageUrl ?? string.Empty).Trim().Trim('"');
+                    if (imageUrl.StartsWith("~/"))
+                    {
+                        imageUrl = Url.Content(imageUrl);
+                    }
+                    else if (!string.IsNullOrWhiteSpace(imageUrl)
+                        && !imageUrl.StartsWith("/")
+                        && !imageUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    {
+                        imageUrl = Url.Content("~/online-shop-website-template/img/" + imageUrl);
+                    }
+
+                    <div class="bg-light p-4">
+                        <img src="@imageUrl" alt="@item.BrandName">
+                    </div>
+                }
             </div>
         </div>
     </div>

@@ -1,0 +1,46 @@
+﻿@model List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                <h4>New Brand Add</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Brand Name</th>
+                                <th>Brand ImageUrl</th>
+                                <th>Delete</th>
+                                <th>Update</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model ?? new List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>())
+                            {
+                                count++;
+                                <tr>
+                                    <th scope="row">@count</th>
+                                    <td>@item.BrandName</td>
+                                    <td>@item.ImageUrl</td>
+                                    <td><a href="#" class="btn btn-warning">Brand Product</a></td>
+                                    <td><a href="/Admin/Brand/DeleteBrand/@item.BrandId" class="btn btn-danger">Delete</a></td>
+                                    <td><a href="/Admin/Brand/UpdateBrand/@item.BrandId" class="btn btn-success">Update</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <a href="/Admin/Brand/CreateBrand" class="btn btn-success">New Brand Add</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

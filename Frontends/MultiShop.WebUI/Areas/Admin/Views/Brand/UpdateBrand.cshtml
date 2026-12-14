@@ -1,0 +1,36 @@
+﻿@model MultiShop.DtoLayer.CatalogDtos.BrandDtos.UpdateBrandDto
+
+@{
+    ViewData["Title"] = "UpdateBrand";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update Brand</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="Brand" asp-action="UpdateBrand" asp-route-id="@Model.BrandId">
+                        <label>Brand Id</label>
+                        <input type="hidden" name="BrandId" value="@Model.BrandId" />
+                        <input type="text" readonly class="form-control" value="@Model.BrandId" />
+                        <br />
+                        <label>Brand Name</label>
+                        <input type="text" class="form-control" name="BrandName" value="@Model.BrandName" />
+                        <br />
+                        <br />
+                        <label>Brand ImageUrl</label>
+                        <input type="text" class="form-control" name="ImageUrl" value="@Model.ImageUrl" />
+                        <br />
+                        <button type="submit" class="btn btn-primary">Update Brand</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
