@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using MongoDB.Driver;
 using MultiShop.Catalog.Entities;
 using MultiShop.Catalog.Mapping;
 using MultiShop.Catalog.Services.AboutServices;
@@ -76,5 +77,15 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+var databaseSettings = app.Services.GetRequiredService<IDatabaseSettings>();
+var mongoClient = new MongoClient(databaseSettings.ConnectionString);
+var mongoDatabase = mongoClient.GetDatabase(databaseSettings.DatabaseName);
+var collectionNames = await mongoDatabase.ListCollectionNames().ToListAsync();
+if (!string.IsNullOrWhiteSpace(databaseSettings.AboutCollectionName)
+    && !collectionNames.Contains(databaseSettings.AboutCollectionName))
+{
+    await mongoDatabase.CreateCollectionAsync(databaseSettings.AboutCollectionName);
+}
 
 app.Run();
