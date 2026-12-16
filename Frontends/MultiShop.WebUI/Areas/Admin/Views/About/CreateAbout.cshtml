@@ -1,0 +1,38 @@
+﻿@model MultiShop.DtoLayer.CatalogDtos.AboutDtos.CreateAboutDto
+
+@{
+    ViewData["Title"] = "CreateAbout";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Add About</h4>
+                <p>For basic styling&mdash;light padding and only horizontal dividers&mdash</p>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post">
+                        <label>Description</label>
+                        <input type="text" class="form-control" name="Description" />
+                        <br />
+                        <label>Email</label>
+                        <input type="text" class="form-control" name="Email" />
+                        <br />
+                        <label>Phone</label>
+                        <input type="text" class="form-control" name="Phone" />
+                        <br />
+                        <label>Address</label>
+                        <input type="text" class="form-control" name="Address" />
+                        <br />
+                        <button class="btn btn-primary">Add About</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

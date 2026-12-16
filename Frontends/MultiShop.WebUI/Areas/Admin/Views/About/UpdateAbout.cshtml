@@ -1,0 +1,44 @@
+﻿@using MultiShop.DtoLayer.CatalogDtos.AboutDtos
+@model UpdateAboutDto
+
+@{
+    ViewData["Title"] = "UpdateAbout";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    // Model ??= new UpdateCategoryDto();
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update About</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="About" asp-action="UpdateAbout" asp-route-id="@Model.AboutId">
+                        <label>About Id</label>
+                        <input type="hidden" name="AboutId" value="@Model.AboutId" />
+                        <input type="text" readonly class="form-control" value="@Model.AboutId" />
+                        <br />
+                        <label>Description</label>
+                        <input type="text" class="form-control" name="Description" value="@Model.Description" />
+                        <br />
+                        <label>Email</label>
+                        <input type="text" class="form-control" name="Email" value="@Model.Email" />
+                        <br />
+                        <br />
+                        <label>Phone</label>
+                        <input type="text" class="form-control" name="Phone" value="@Model.Phone" />
+                        <br />
+                        <label>Address</label>
+                        <input type="text" class="form-control" name="Address" value="@Model.Address" />
+                        <br />
+                        <button type="submit" class="btn btn-primary">Update About</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
