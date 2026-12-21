@@ -30,6 +30,15 @@ namespace MultiShop.Catalog.Controllers
             var values = await _productServices.ResultProductWithCategoryAsync();
             return Ok(values);
         }
+        
+
+
+        [HttpGet("GetProductWithCategoryByCategoryIdAsync")]
+        public async Task<IActionResult> GetProductWithCategoryByCategoryIdAsync(string id)
+        {
+            var values = await _productServices.GetProductWithCategoryByCategoryIdAsync(id);
+            return Ok(values);
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByProductId(string id)

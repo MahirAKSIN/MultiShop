@@ -80,5 +80,19 @@ namespace MultiShop.Catalog.Services.CategoryServices
             }
             return result;
         }
+
+        public async Task<List<ResultProductWithCategoryDto>> GetProductWithCategoryByCategoryIdAsync(string CategoryId)
+        {
+            var values = await _productCollection.Find(q => q.CategoryId==CategoryId).ToListAsync();
+            var result = new List<ResultProductWithCategoryDto>();
+            foreach (var item in values)
+            {
+                item.Category = await _categoryCollection.Find(q => q.CategoryId == item.CategoryId).FirstAsync();
+                var dto = _mapper.Map<ResultProductWithCategoryDto>(item);
+                dto.Category = _mapper.Map<ResultCategoryDto>(item.Category);
+                result.Add(dto);
+            }
+            return result;
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using MultiShop.Catalog.Dtos.CategoryDtos;
 using MultiShop.Catalog.Dtos.ProductDtos;
+using MultiShop.Catalog.Entities;
 
 namespace MultiShop.Catalog.Services.CategoryServices
 {
@@ -11,5 +12,6 @@ namespace MultiShop.Catalog.Services.CategoryServices
         Task DeleteProductAsync(string id);
         Task<GetByIdProductDto> GetByProductIdto(string id);
         Task<List<ResultProductWithCategoryDto>> ResultProductWithCategoryAsync();
+        Task<List<ResultProductWithCategoryDto>> GetProductWithCategoryByCategoryIdAsync(string CategoryId);
     }
 }
