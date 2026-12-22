@@ -1,0 +1,37 @@
+﻿@using MultiShop.DtoLayer.CatalogDtos.ProductDetailDtos
+@model UpdateProductDetailDto
+
+@{
+    ViewData["Title"] = "UpdateProductDetail";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Urun Acıklama ve Bilgi Guncellemesi Sayfası</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="ProductDetail" asp-action="UpdateProductDetail" asp-route-id="@Model.ProductId">
+                        <input type="hidden" name="ProductDetailId" value="@Model.ProductDetailId" />
+                        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                        <label>Product Id</label>
+                        <input type="text" readonly class="form-control" value="@Model.ProductId" />
+                        <br />
+                        <label>Product Description</label>
+                        <textarea class="form-control" name="ProductDescription" rows="5">@Model.ProductDescription</textarea>
+                        <br />
+                        <label>ProductInfo</label>
+                        <textarea class="form-control" name="ProductInfo" rows="5">@Model.ProductInfo</textarea>
+                        <br />
+                        <button type="submit" class="btn btn-success">ProductDetail Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

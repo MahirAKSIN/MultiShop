@@ -9,5 +9,6 @@ namespace MultiShop.Catalog.Services.CategoryServices
         Task UpdateProductDetailAsync(UpdateProductDetailDto updateProductDetailDto );
         Task DeleteProductDetailAsync(string id);
         Task<GetByIdProductDetailDto> GetByProductDetailIdto(string id);
+        Task<GetByIdProductDetailDto> GetByProductIdProductDetailIdto(string id);
     }
 }

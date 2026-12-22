@@ -24,6 +24,7 @@
                                 <th>Delete</th>
                                 <th>Update</th>
                                 <th>Product Image</th>
+                                <th>Product Description and Information</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -35,10 +36,10 @@
                                     <td>@item.ProductName</td>
                                     <td>@item.ProductPrice</td>
                                     <td>@item.Category.CategoryName</td>
-                                    <td><a href="#" class="btn btn-warning">Category Product</a></td>
                                     <td><a href="/Admin/Product/DeleteProduct/@item.ProductId" class="btn btn-danger">Delete</a></td>
                                     <td><a href="/Admin/Product/UpdateProduct/@item.ProductId" class="btn btn-success">Update</a></td>
                                     <td><a href="/Admin/ProductImage/ProductImageDetail/@item.ProductId" class="btn btn-warning">Product Image</a></td>
+                                    <td><a href="/Admin/ProductDetail/UpdateProductDetail/@item.ProductId" class="btn btn-info">Product Description and Information</a></td>
                                 </tr>
                             }
                         </tbody>

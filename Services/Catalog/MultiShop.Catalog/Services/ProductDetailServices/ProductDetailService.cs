@@ -41,6 +41,14 @@ namespace MultiShop.Catalog.Services.CategoryServices
 
             return _mapper.Map<GetByIdProductDetailDto>(values);
         }
+
+        public async Task<GetByIdProductDetailDto> GetByProductIdProductDetailIdto(string id)
+        {
+            var values = await _productDetailCollection.Find(q => q.ProductId == id).FirstOrDefaultAsync();
+
+            return _mapper.Map<GetByIdProductDetailDto>(values);
+        }
+
         public async Task UpdateProductDetailAsync(UpdateProductDetailDto updateProductDetailDto)
         {
             var values = _mapper.Map<ProductDetail>(updateProductDetailDto);

@@ -19,10 +19,18 @@ namespace MultiShop.Catalog.Controllers
             var values = await _productDetailService.GetAllProductsDetailAsync();
             return Ok(values);
         }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByProductDetailId(string id)
         {
             var values = await _productDetailService.GetByProductDetailIdto(id);
+            return Ok(values);
+        }
+
+        [HttpGet("GetProductDetailByProductId")]
+        public async Task<IActionResult> GetProductDetailByProductId(string id)
+        {
+            var values = await _productDetailService.GetByProductIdProductDetailIdto(id);
             return Ok(values);
         }
         [HttpPost]
