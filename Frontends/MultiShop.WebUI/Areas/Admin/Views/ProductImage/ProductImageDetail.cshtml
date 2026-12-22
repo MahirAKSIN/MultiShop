@@ -1,0 +1,66 @@
+@using MultiShop.DtoLayer.CatalogDtos.ProductImageDtos
+@model UpdateProductImageDto
+
+@{
+    ViewData["Title"] = "ProductImageDetail";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update Product Image</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="ProductImage" asp-action="ProductImageDetail" asp-route-id="@Model.ProductId">
+                        <input type="hidden" name="ProductImageId" value="@Model.ProductImageId" />
+                        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+                        <label>Product Id</label>
+                        <input type="text" readonly class="form-control" value="@Model.ProductId" />
+                        <br />
+
+                        <label>Image 1</label>
+                        <input type="text" class="form-control" name="Images1" value="@Model.Images1" />
+                        @if (!string.IsNullOrWhiteSpace(Model.Images1))
+                        {
+                            <img src="@Model.Images1" alt="Image 1" style="max-height:120px;margin-top:8px;" />
+                        }
+                        <br />
+                        <br />
+
+                        <label>Images2</label>
+                        <input type="text" class="form-control" name="Images2" value="@Model.Images2" />
+                        @if (!string.IsNullOrWhiteSpace(Model.Images2))
+                        {
+                            <img src="@Model.Images2" alt="Image 2" style="max-height:120px;margin-top:8px;" />
+                        }
+                        <br />
+
+                        <label>Images3</label>
+                        <input type="text" class="form-control" name="Images3" value="@Model.Images3" />
+                        @if (!string.IsNullOrWhiteSpace(Model.Images3))
+                        {
+                            <img src="@Model.Images3" alt="Image 3" style="max-height:120px;margin-top:8px;" />
+                        }
+                        <br />
+
+                        <label>Images4</label>
+                        <input type="text" class="form-control" name="Images4" value="@Model.Images4" />
+                        @if (!string.IsNullOrWhiteSpace(Model.Images4))
+                        {
+                            <img src="@Model.Images4" alt="Image 4" style="max-height:120px;margin-top:8px;" />
+                        }
+                        <br />
+
+                        <button type="submit" class="btn btn-primary">Update Product Images</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

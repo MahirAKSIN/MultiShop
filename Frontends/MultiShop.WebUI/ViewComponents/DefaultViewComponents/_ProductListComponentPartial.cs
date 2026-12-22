@@ -23,7 +23,7 @@ namespace MultiShop.WebUI.ViewComponents.DefaultViewComponents
                 return View(values ?? new List<ResultProductWithCategoryDto>());
             }
 
-            return View(new List<ResultProductDto>());
+            return View(new List<ResultProductWithCategoryDto>());
         }
     }
 }

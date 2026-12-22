@@ -34,6 +34,13 @@ namespace MultiShop.Catalog.Services.CategoryServices
             var values = await _productImageCollection.Find(q => true).ToListAsync();
             return _mapper.Map<List<ResultProductImageDto>>(values);
         }
+
+        public async Task<GetByIdProductImageDto> GetByProductIdProductImageAsync(string id)
+        {
+            var values = await _productImageCollection.Find(q => q.ProductId == id).FirstOrDefaultAsync();
+            return _mapper.Map<GetByIdProductImageDto>(values);
+        }
+
         public async Task<GetByIdProductImageDto> GetByProductImageIdto(string id)
         {
             var values = await _productImageCollection.Find(q => q.ProductImageId == id).FirstOrDefaultAsync();
@@ -41,8 +48,8 @@ namespace MultiShop.Catalog.Services.CategoryServices
         }
         public async Task UpdateProductImageAsync(UpdateProductImageDto updateProductImageDto)
         {
-            var values=_mapper.Map<ProductImage>(updateProductImageDto);
-          await _productImageCollection.FindOneAndReplaceAsync(q => q.ProductImageId == updateProductImageDto.ProductImageId, values);
+            var values = _mapper.Map<ProductImage>(updateProductImageDto);
+            await _productImageCollection.FindOneAndReplaceAsync(q => q.ProductImageId == updateProductImageDto.ProductImageId, values);
         }
     }
 }

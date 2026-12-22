@@ -1,27 +1,18 @@
 ﻿@model List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>
 
+
 <div class="container-fluid py-5">
     <div class="row px-xl-5">
         <div class="col">
             <div class="owl-carousel vendor-carousel">
-                @foreach (var item in Model ?? new List<MultiShop.DtoLayer.CatalogDtos.BrandDtos.ResultBrandDto>())
-                {
-                    var imageUrl = (item.ImageUrl ?? string.Empty).Trim().Trim('"');
-                    if (imageUrl.StartsWith("~/"))
-                    {
-                        imageUrl = Url.Content(imageUrl);
-                    }
-                    else if (!string.IsNullOrWhiteSpace(imageUrl)
-                        && !imageUrl.StartsWith("/")
-                        && !imageUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                    {
-                        imageUrl = Url.Content("~/online-shop-website-template/img/" + imageUrl);
-                    }
 
+                @foreach (var item in Model)
+                {
                     <div class="bg-light p-4">
-                        <img src="@imageUrl" alt="@item.BrandName">
+                        <img src="@item.ImageUrl" alt="">
                     </div>
                 }
+
             </div>
         </div>
     </div>

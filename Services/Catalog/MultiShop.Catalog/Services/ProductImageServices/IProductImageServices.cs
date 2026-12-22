@@ -8,8 +8,9 @@ namespace MultiShop.Catalog.Services.CategoryServices
     {
         Task<List<ResultProductImageDto>> GetAllProductImageAsync();
         Task CreateProductImageAsync(CreateProductImageDto createProductImageDto);
-        Task UpdateProductImageAsync(UpdateProductImageDto updateProductImageDto );
+        Task UpdateProductImageAsync(UpdateProductImageDto updateProductImageDto);
         Task DeleteProductImageAsync(string id);
         Task<GetByIdProductImageDto> GetByProductImageIdto(string id);
+        Task<GetByIdProductImageDto> GetByProductIdProductImageAsync(string id);
     }
 }
