@@ -1,0 +1,60 @@
+﻿@model MultiShop.DtoLayer.CommentDtos.CommentDto.UpdateCommentDto
+
+@{
+    ViewData["Title"] = "UpdateComment";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+                @if (ViewBag.error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.error</div>
+                }
+                <h4>Update Comment</h4>
+                <div class="bs-example" data-example-id="simple-table">
+                    <form method="post" asp-area="Admin" asp-controller="Comment" asp-action="UpdateComment" asp-route-id="@Model.UserCommentId">
+                        <input type="hidden" name="UserCommentId" value="@Model.UserCommentId" />
+                        <input type="hidden" name="CreatedDate" value="@Model.CreatedDate.ToString("yyyy-MM-ddTHH:mm:ss")" />
+                        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                        <label>UserComment Id</label>
+                        <input type="text" readonly class="form-control" value="@Model.UserCommentId" />
+                        <br />
+                        <label>Name Surname</label>
+                        <input type="text" class="form-control" name="NameSurname" value="@Model.NameSurname" />
+                        <br />
+                        <label>Email</label>
+                        <input type="text" class="form-control" name="Email" value="@Model.Email" />
+                        <br />
+                        <label>Image Url</label>
+                        <input type="text" class="form-control" name="ImageURl" value="@Model.ImageURl" />
+                        <br />
+                        <label>Comment Detail</label>
+                        <textarea class="form-control" name="CommentDetail" rows="4">@Model.CommentDetail</textarea>
+                        <br />
+                        <label>Rating</label>
+                        <input type="number" class="form-control" name="Rating" value="@Model.Rating" min="1" max="5" />
+                        <br />
+                        <label>Status</label>
+                        <select class="form-control" name="Status">
+                            @if (Model.Status)
+                            {
+                                <option value="true" selected>Aktif</option>
+                                <option value="false">Pasif</option>
+                            }
+                            else
+                            {
+                                <option value="true">Aktif</option>
+                                <option value="false" selected>Pasif</option>
+                            }
+                        </select>
+                        <br />
+                        <button type="submit" class="btn btn-primary">Update Comment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
