@@ -28,41 +28,28 @@
                 <div class="nav nav-tabs mb-4">
                     <a class="nav-item nav-link text-dark active" data-toggle="tab" href="#tab-pane-1">Description</a>
                     <a class="nav-item nav-link text-dark" data-toggle="tab" href="#tab-pane-2">Information</a>
-                    <a class="nav-item nav-link text-dark" data-toggle="tab" href="#tab-pane-3">Reviews (0)</a>
+                    <a class="nav-item nav-link text-dark" data-toggle="tab" href="#tab-pane-3">Reviews (@(ViewBag.CommentCount ?? 0))</a>
                 </div>
                 <div class="tab-content">
                     @await Component.InvokeAsync("_ProductDetailDecriptionPartial", new { id = ViewBag.x })
                     @await Component.InvokeAsync("_ProductDetailInformationComponentPartial", new { id = ViewBag.x })
-                    @await Component.InvokeAsync("_ProductDetailReviewComponentPartial")
-
-                    <div class="tab-pane fade" id="tab-pane-3">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h4 class="mb-4">1 review for "Product Name"</h4>
-                                <div class="media mb-4">
-                                    <img src="~/online-shop-website-template/img/user.jpg" alt="Image" class="img-fluid mr-3 mt-1" style="width: 45px;">
-                                    <div class="media-body">
-                                        <h6>John Doe<small> - <i>01 Jan 2045</i></small></h6>
-                                        <div class="text-primary mb-2">
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star-half-alt"></i>
-                                            <i class="far fa-star"></i>
-                                        </div>
-                                        <p>Diam amet duo labore stet elitr ea clita ipsum, tempor labore accusam ipsum et no at. Kasd diam tempor rebum magna dolores sed sed eirmod ipsum.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        @await Component.InvokeAsync("_ProductDetailReviewComponentPartial")
-                    </div>
+                    @await Component.InvokeAsync("_ProductDetailReviewComponentPartial", new { id = ViewBag.x })
                 </div>
             </div>
         </div>
     </div>
 </div>
 <!-- Shop Detail End -->
+<script>
+    window.addEventListener("load", function () {
+        if (window.location.hash) {
+            var reviewTab = document.querySelector('.nav-tabs a[href="' + window.location.hash + '"]');
+            if (reviewTab) {
+                reviewTab.click();
+            }
+        }
+    });
+</script>
 <!-- Products Start -->
 <div class="container-fluid py-5">
     <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-secondary pr-3">You May Also Like</span></h2>

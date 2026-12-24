@@ -1,32 +1,90 @@
-﻿
-<div class="col-md-6">
-    <h4 class="mb-4">Leave a review</h4>
-    <small>Your email address will not be published. Required fields are marked *</small>
-    <div class="d-flex my-3">
-        <p class="mb-0 mr-2">Your Rating * :</p>
-        <div class="text-primary">
-            <i class="far fa-star"></i>
-            <i class="far fa-star"></i>
-            <i class="far fa-star"></i>
-            <i class="far fa-star"></i>
-            <i class="far fa-star"></i>
+﻿@model List<ResultCommentDto>
+
+@{
+    var comments = Model ?? new List<ResultCommentDto>();
+    var commentCount = comments.Count;
+    var productId = ViewBag.ProductId as string;
+}
+
+<div class="tab-pane fade" id="tab-pane-3">
+    <div class="row">
+        <div class="col-md-6">
+            <h4 class="mb-4">@commentCount review for this product</h4>
+            @if (commentCount == 0)
+            {
+                <p>Bu ürün için henüz yorum yok.</p>
+            }
+            @foreach (var item in comments)
+            {
+                var imageUrl = string.IsNullOrWhiteSpace(item.ImageURl)
+                    ? Url.Content("~/online-shop-website-template/img/user.jpg")
+                    : item.ImageURl;
+                <div class="media mb-4">
+                    <img src="@imageUrl" alt="Image" class="img-fluid mr-3 mt-1" style="width: 45px;">
+                    <div class="media-body">
+                        <h6>@item.NameSurname<small> - <i>@item.CreatedDate.ToString("dd MMM yyyy")</i></small></h6>
+                        <div class="text-primary mb-2">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (item.Rating >= i)
+                                {
+                                    <i class="fas fa-star"></i>
+                                }
+                                else
+                                {
+                                    <i class="far fa-star"></i>
+                                }
+                            }
+                        </div>
+                        <p>@item.CommentDetail</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <h4 class="mb-4">Leave a review</h4>
+            <small>Your email address will not be published. Required fields are marked *</small>
+            <form method="post" asp-controller="ProductList" asp-action="AddComment">
+                <input type="hidden" name="ProductId" value="@productId" />
+                <input type="hidden" name="Rating" id="Rating" value="5" />
+                <div class="d-flex my-3">
+                    <p class="mb-0 mr-2">Your Rating * :</p>
+                    <div class="text-primary" id="review-rating">
+                        <i class="fas fa-star review-star" data-rating="1" style="cursor:pointer;"></i>
+                        <i class="fas fa-star review-star" data-rating="2" style="cursor:pointer;"></i>
+                        <i class="fas fa-star review-star" data-rating="3" style="cursor:pointer;"></i>
+                        <i class="fas fa-star review-star" data-rating="4" style="cursor:pointer;"></i>
+                        <i class="fas fa-star review-star" data-rating="5" style="cursor:pointer;"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="CommentDetail">Your Review *</label>
+                    <textarea id="CommentDetail" name="CommentDetail" cols="30" rows="5" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="NameSurname">Your Name *</label>
+                    <input type="text" class="form-control" id="NameSurname" name="NameSurname" required>
+                </div>
+                <div class="form-group">
+                    <label for="Email">Your Email *</label>
+                    <input type="email" class="form-control" id="Email" name="Email" required>
+                </div>
+                <div class="form-group mb-0">
+                    <input type="submit" value="Leave Your Review" class="btn btn-primary px-3">
+                </div>
+            </form>
         </div>
     </div>
-    <form>
-        <div class="form-group">
-            <label for="message">Your Review *</label>
-            <textarea id="message" cols="30" rows="5" class="form-control"></textarea>
-        </div>
-        <div class="form-group">
-            <label for="name">Your Name *</label>
-            <input type="text" class="form-control" id="name">
-        </div>
-        <div class="form-group">
-            <label for="email">Your Email *</label>
-            <input type="email" class="form-control" id="email">
-        </div>
-        <div class="form-group mb-0">
-            <input type="submit" value="Leave Your Review" class="btn btn-primary px-3">
-        </div>
-    </form>
 </div>
+<script>
+    document.querySelectorAll(".review-star").forEach(function (star) {
+        star.addEventListener("click", function () {
+            var rating = parseInt(this.getAttribute("data-rating"));
+            document.getElementById("Rating").value = rating;
+            document.querySelectorAll(".review-star").forEach(function (item) {
+                var itemRating = parseInt(item.getAttribute("data-rating"));
+                item.className = (itemRating <= rating ? "fas" : "far") + " fa-star review-star";
+            });
+        });
+    });
+</script>

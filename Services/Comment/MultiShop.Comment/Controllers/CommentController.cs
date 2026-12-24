@@ -29,6 +29,13 @@ namespace MultiShop.Comment.Controllers
             var values = _commentContext.UserComments.Find(id);
             return Ok(values);
         }
+        [HttpGet("CommentlistByProductId")]
+        public IActionResult CommentlistByProductId(string id)
+        {
+            var values = _commentContext.UserComments.Where(_id => _id.ProductId == id).ToList();
+            return Ok(values);
+        }
+
         [HttpPost]
         public IActionResult CreateCommnet(UserComment userComment)
         {
